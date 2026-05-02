@@ -1,0 +1,72 @@
+@model List<Dar_Estate.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Users";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, IList<string>>;
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 style="font-weight:800;color:var(--dark);"><i class="fas fa-users me-2" style="color:var(--primary);"></i>Manage Users</h2>
+            <p class="text-muted mb-0">View and manage platform users</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-custom"><i class="fas fa-arrow-left me-1"></i>Dashboard</a>
+    </div>
+
+    <div class="table-custom">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    var roles = userRoles?.ContainsKey(user.Id) == true ? userRoles[user.Id] : new List<string>();
+                    var role = roles.FirstOrDefault() ?? "Unknown";
+                    <tr>
+                        <td><strong>@user.FullName</strong></td>
+                        <td>@user.Email</td>
+                        <td>
+                            <span class="status-badge @(role == "Admin" ? "status-rejected" : role == "Agent" ? "status-approved" : "status-pending")">
+                                @role
+                            </span>
+                        </td>
+                        <td>@user.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            @if (user.IsBanned)
+                            {
+                                <span class="status-badge status-rejected">Banned</span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-approved">Active</span>
+                            }
+                        </td>
+                        <td>
+                            @if (role != "Admin")
+                            {
+                                <form asp-action="BanUser" asp-route-id="@user.Id" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm @(user.IsBanned ? "btn-success-custom" : "btn-danger-custom")">
+                                        @(user.IsBanned ? "Unban" : "Ban")
+                                    </button>
+                                </form>
+                                <form asp-action="DeleteUser" asp-route-id="@user.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm btn-danger-custom"><i class="fas fa-trash"></i></button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

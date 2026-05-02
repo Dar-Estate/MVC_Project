@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Inbox";
+    var conversations = ViewBag.Conversations as dynamic;
+}
+<div class="container py-4" style="max-width:800px;">
+    <h2 style="font-weight:800;color:var(--dark);margin-bottom:0.25rem;"><i class="fas fa-inbox me-2" style="color:var(--primary);"></i>Inbox</h2>
+    <p class="text-muted mb-4">Messages from interested buyers</p>
+
+    @if (conversations != null && ((IEnumerable<dynamic>)conversations).Any())
+    {
+        @foreach (var conv in conversations)
+        {
+            <a asp-action="Conversation" asp-route-userId="@conv.SenderUserId" asp-route-propertyId="@conv.PropertyId" class="text-decoration-none">
+                <div class="message-card @(conv.UnreadCount > 0 ? "unread" : "")">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p style="font-weight:700;color:var(--dark);margin-bottom:0.25rem;">
+                                <i class="fas fa-user-circle me-1" style="color:var(--primary);"></i>
+                                @conv.LastMessage.Sender?.FullName
+                            </p>
+                            <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:0.25rem;">
+                                Re: @conv.LastMessage.Property?.Title
+                            </p>
+                            <p style="font-size:0.9rem;color:var(--gray-700);margin-bottom:0;">
+                                @(conv.LastMessage.Content.Length > 80 ? conv.LastMessage.Content.Substring(0, 80) + "..." : conv.LastMessage.Content)
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <span class="message-time">@conv.LastMessage.SentAt.ToString("MMM dd, HH:mm")</span>
+                            @if (conv.UnreadCount > 0)
+                            {
+                                <div style="background:var(--primary);color:white;border-radius:999px;font-size:0.75rem;font-weight:700;padding:0.15rem 0.5rem;margin-top:0.5rem;display:inline-block;">
+                                    @conv.UnreadCount
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </a>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-envelope-open" style="font-size:3rem;color:var(--gray-400);margin-bottom:1rem;"></i>
+            <h4 style="color:var(--gray-700);">No messages yet</h4>
+            <p class="text-muted">Messages from buyers will appear here</p>
+        </div>
+    }
+</div>

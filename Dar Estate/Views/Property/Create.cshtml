@@ -1,0 +1,85 @@
+@model Dar_Estate.Models.ViewModels.PropertyCreateViewModel
+@{
+    ViewData["Title"] = "Add Property";
+}
+<div class="container py-4" style="max-width:800px;">
+    <h2 style="font-weight:800;color:var(--dark);margin-bottom:0.5rem;"><i class="fas fa-plus-circle me-2" style="color:var(--primary);"></i>Add New Property</h2>
+    <p class="text-muted mb-4">Fill in the details below. Your property will be reviewed before going live.</p>
+
+    <div class="detail-info-card">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="form-custom">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" placeholder="e.g. Modern 2-Bedroom Apartment in Maadi" />
+                <span asp-validation-for="Title" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the property in detail..."></textarea>
+                <span asp-validation-for="Description" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="Price" class="text-danger" style="font-size:0.8rem;"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="PropertyType" class="form-label"></label>
+                    <select asp-for="PropertyType" asp-items="Html.GetEnumSelectList<Dar_Estate.Models.Enums.PropertyType>()" class="form-select"></select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ListingType" class="form-label"></label>
+                    <select asp-for="ListingType" asp-items="Html.GetEnumSelectList<Dar_Estate.Models.Enums.ListingType>()" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label"></label>
+                    <input asp-for="Location" class="form-control" placeholder="e.g. Maadi, Cairo" />
+                    <span asp-validation-for="Location" class="text-danger" style="font-size:0.8rem;"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" placeholder="Full address (optional)" />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Rooms" class="form-label"></label>
+                    <input asp-for="Rooms" class="form-control" type="number" min="0" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Bathrooms" class="form-label"></label>
+                    <input asp-for="Bathrooms" class="form-control" type="number" min="0" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Area" class="form-label"></label>
+                    <input asp-for="Area" class="form-control" type="number" step="0.01" min="0" />
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Images" class="form-label"></label>
+                <input asp-for="Images" type="file" class="form-control" multiple accept="image/*" />
+                <small class="text-muted">Upload one or more property images</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom px-4 py-2">
+                <i class="fas fa-paper-plane me-2"></i>Submit for Review
+            </button>
+            <a asp-action="MyProperties" class="btn btn-outline-custom ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,152 @@
+@model Dar_Estate.Models.ViewModels.PropertySearchViewModel
+@{
+    ViewData["Title"] = "Properties";
+}
+<div class="container py-4">
+    <div class="row">
+        <!-- Search Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="search-sidebar">
+                <h5><i class="fas fa-filter me-2"></i>Filters</h5>
+                <form asp-action="Index" method="get" class="form-custom">
+                    <div class="mb-3">
+                        <label class="form-label">Search</label>
+                        <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Keywords..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Location</label>
+                        <select name="Location" class="form-select">
+                            <option value="">All Locations</option>
+                            @foreach (var loc in Model.AvailableLocations)
+                            {
+                                <option value="@loc" selected="@(Model.Location == loc)">@loc</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Property Type</label>
+                        <select name="PropertyType" class="form-select">
+                            <option value="">All Types</option>
+                            @foreach (var pt in Enum.GetValues<Dar_Estate.Models.Enums.PropertyType>())
+                            {
+                                <option value="@pt" selected="@(Model.PropertyType == pt)">@pt</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Listing Type</label>
+                        <select name="ListingType" class="form-select">
+                            <option value="">All</option>
+                            <option value="Sale" selected="@(Model.ListingType == Dar_Estate.Models.Enums.ListingType.Sale)">For Sale</option>
+                            <option value="Rent" selected="@(Model.ListingType == Dar_Estate.Models.Enums.ListingType.Rent)">For Rent</option>
+                        </select>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Min Price</label>
+                            <input type="number" name="MinPrice" value="@Model.MinPrice" class="form-control" placeholder="0" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Max Price</label>
+                            <input type="number" name="MaxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Any" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Min Rooms</label>
+                            <input type="number" name="MinRooms" value="@Model.MinRooms" class="form-control" min="0" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Max Rooms</label>
+                            <input type="number" name="MaxRooms" value="@Model.MaxRooms" class="form-control" min="0" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sort By</label>
+                        <select name="SortBy" class="form-select">
+                            <option value="newest" selected="@(Model.SortBy == "newest")">Newest First</option>
+                            <option value="oldest" selected="@(Model.SortBy == "oldest")">Oldest First</option>
+                            <option value="price_asc" selected="@(Model.SortBy == "price_asc")">Price: Low to High</option>
+                            <option value="price_desc" selected="@(Model.SortBy == "price_desc")">Price: High to Low</option>
+                            <option value="area_desc" selected="@(Model.SortBy == "area_desc")">Area: Largest</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100">
+                        <i class="fas fa-search me-2"></i>Apply Filters
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-custom w-100 mt-2" style="font-size:0.85rem;">Clear Filters</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Property Grid -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <p class="mb-0" style="color:var(--gray-600);font-size:0.9rem;">
+                    <strong>@Model.TotalCount</strong> properties found
+                </p>
+            </div>
+
+            @if (Model.Properties.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var prop in Model.Properties)
+                    {
+                        <div class="col-md-6 col-xl-4">
+                            <a asp-action="Details" asp-route-id="@prop.Id" class="text-decoration-none">
+                                <div class="property-card">
+                                    <div class="property-card-img">
+                                        @if (prop.Images.Any())
+                                        {
+                                            <img src="@prop.Images.First().ImageUrl" alt="@prop.Title" />
+                                        }
+                                        else
+                                        {
+                                            <div class="no-image-placeholder"><i class="fas fa-image"></i></div>
+                                        }
+                                        <span class="property-badge @(prop.ListingType == Dar_Estate.Models.Enums.ListingType.Sale ? "badge-sale" : "badge-rent")">
+                                            @(prop.ListingType == Dar_Estate.Models.Enums.ListingType.Sale ? "For Sale" : "For Rent")
+                                        </span>
+                                    </div>
+                                    <div class="property-card-body">
+                                        <div class="property-price">@prop.Price.ToString("N0") EGP @if (prop.ListingType == Dar_Estate.Models.Enums.ListingType.Rent) { <span>/mo</span> }</div>
+                                        <h3 class="property-title">@prop.Title</h3>
+                                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> @prop.Location</p>
+                                        <div class="property-features">
+                                            <span class="property-feature"><i class="fas fa-bed"></i> @prop.Rooms</span>
+                                            <span class="property-feature"><i class="fas fa-bath"></i> @prop.Bathrooms</span>
+                                            <span class="property-feature"><i class="fas fa-ruler-combined"></i> @prop.Area sqm</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <!-- Pagination -->
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="mt-4 d-flex justify-content-center">
+                        <ul class="pagination pagination-custom">
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.Page ? "active" : "")">
+                                    <a class="page-link" href="?Page=@i&SearchTerm=@Model.SearchTerm&Location=@Model.Location&PropertyType=@Model.PropertyType&ListingType=@Model.ListingType&MinPrice=@Model.MinPrice&MaxPrice=@Model.MaxPrice&MinRooms=@Model.MinRooms&MaxRooms=@Model.MaxRooms&SortBy=@Model.SortBy">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-search" style="font-size:3rem;color:var(--gray-400);margin-bottom:1rem;"></i>
+                    <h4 style="color:var(--gray-700);">No properties found</h4>
+                    <p class="text-muted">Try adjusting your search filters</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

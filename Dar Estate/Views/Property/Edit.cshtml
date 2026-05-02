@@ -1,0 +1,104 @@
+@model Dar_Estate.Models.ViewModels.PropertyEditViewModel
+@{
+    ViewData["Title"] = "Edit Property";
+}
+<div class="container py-4" style="max-width:800px;">
+    <h2 style="font-weight:800;color:var(--dark);margin-bottom:0.5rem;"><i class="fas fa-edit me-2" style="color:var(--primary);"></i>Edit Property</h2>
+    <p class="text-muted mb-4">Update your property details below.</p>
+
+    <div class="detail-info-card">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data" class="form-custom">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger" style="font-size:0.8rem;"></span>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="PropertyType" class="form-label"></label>
+                    <select asp-for="PropertyType" asp-items="Html.GetEnumSelectList<Dar_Estate.Models.Enums.PropertyType>()" class="form-select"></select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ListingType" class="form-label"></label>
+                    <select asp-for="ListingType" asp-items="Html.GetEnumSelectList<Dar_Estate.Models.Enums.ListingType>()" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label"></label>
+                    <input asp-for="Location" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Rooms" class="form-label"></label>
+                    <input asp-for="Rooms" class="form-control" type="number" min="0" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Bathrooms" class="form-label"></label>
+                    <input asp-for="Bathrooms" class="form-control" type="number" min="0" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Area" class="form-label"></label>
+                    <input asp-for="Area" class="form-control" type="number" step="0.01" min="0" />
+                </div>
+            </div>
+
+            <!-- Existing Images -->
+            @if (Model.ExistingImages.Any())
+            {
+                <div class="mb-3">
+                    <label class="form-label">Current Images</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var img in Model.ExistingImages)
+                        {
+                            <div style="position:relative;">
+                                <img src="@img.ImageUrl" style="width:100px;height:75px;object-fit:cover;border-radius:var(--radius);" />
+                                <label style="position:absolute;top:-6px;right:-6px;background:var(--danger);color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;cursor:pointer;">
+                                    <input type="checkbox" name="RemoveImageIds" value="@img.Id" style="display:none;" />
+                                    <i class="fas fa-times"></i>
+                                </label>
+                            </div>
+                        }
+                    </div>
+                    <small class="text-muted">Click × to mark images for removal</small>
+                </div>
+            }
+
+            <div class="mb-4">
+                <label asp-for="NewImages" class="form-label">Add More Images</label>
+                <input asp-for="NewImages" type="file" class="form-control" multiple accept="image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom px-4 py-2">
+                <i class="fas fa-save me-2"></i>Save Changes
+            </button>
+            <a asp-action="MyProperties" class="btn btn-outline-custom ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
