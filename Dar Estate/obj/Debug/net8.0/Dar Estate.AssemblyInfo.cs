@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Dar Estate")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b12008921684cf044a850417a1422945ca702ff6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Dar Estate")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Dar Estate")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
