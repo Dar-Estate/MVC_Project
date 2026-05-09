@@ -1,50 +1,93 @@
+@using Microsoft.AspNetCore.Identity
+@using Dar_Estate.Models
+@inject UserManager<ApplicationUser> UserManager
 @{
     ViewData["Title"] = "Inbox";
-    var conversations = ViewBag.Conversations as dynamic;
+    var conversations = ViewBag.Conversations as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    var userId = UserManager.GetUserId(User);
 }
-<div class="container py-4" style="max-width:800px;">
-    <h2 style="font-weight:800;color:var(--dark);margin-bottom:0.25rem;"><i class="fas fa-inbox me-2" style="color:var(--primary);"></i>Inbox</h2>
-    <p class="text-muted mb-4">Messages from interested buyers</p>
 
-    @if (conversations != null && ((IEnumerable<dynamic>)conversations).Any())
-    {
-        @foreach (var conv in conversations)
-        {
-            <a asp-action="Conversation" asp-route-userId="@conv.SenderUserId" asp-route-propertyId="@conv.PropertyId" class="text-decoration-none">
-                <div class="message-card @(conv.UnreadCount > 0 ? "unread" : "")">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <p style="font-weight:700;color:var(--dark);margin-bottom:0.25rem;">
-                                <i class="fas fa-user-circle me-1" style="color:var(--primary);"></i>
-                                @conv.LastMessage.Sender?.FullName
-                            </p>
-                            <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:0.25rem;">
-                                Re: @conv.LastMessage.Property?.Title
-                            </p>
-                            <p style="font-size:0.9rem;color:var(--gray-700);margin-bottom:0;">
-                                @(conv.LastMessage.Content.Length > 80 ? conv.LastMessage.Content.Substring(0, 80) + "..." : conv.LastMessage.Content)
-                            </p>
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4 col-lg-3">
+            @await Html.PartialAsync("_ProfileSidebar")
+        </div>
+        <div class="col-md-8 col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Messages</h2>
+                <span class="badge bg-primary-light text-primary p-2 px-3 rounded-pill">
+                    <i class="fas fa-envelope me-1"></i> @conversations.Sum(c => (int)c.UnreadCount) Unread
+                </span>
+            </div>
+
+            <div class="inbox-container">
+                <div class="inbox-sidebar w-100">
+                    @if (!conversations.Any())
+                    {
+                        <div class="text-center py-5">
+                            <div class="mb-4">
+                                <i class="fas fa-envelope-open fa-4x text-muted opacity-25"></i>
+                            </div>
+                            <h5 class="text-muted">Your inbox is empty</h5>
+                            <p class="text-muted small px-4">When you inquire about a property or receive messages, they will appear here.</p>
+                            <a asp-controller="Property" asp-action="Index" class="btn btn-primary-custom btn-sm mt-3">
+                                Explore Properties
+                            </a>
                         </div>
-                        <div class="text-end">
-                            <span class="message-time">@conv.LastMessage.SentAt.ToString("MMM dd, HH:mm")</span>
-                            @if (conv.UnreadCount > 0)
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush overflow-auto" style="max-height: 600px;">
+                            @foreach (var conv in conversations)
                             {
-                                <div style="background:var(--primary);color:white;border-radius:999px;font-size:0.75rem;font-weight:700;padding:0.15rem 0.5rem;margin-top:0.5rem;display:inline-block;">
-                                    @conv.UnreadCount
-                                </div>
+                                var otherUser = conv.OtherUser;
+                                var property = conv.Property;
+                                var lastMsg = conv.LastMessage;
+                                bool isUnread = conv.UnreadCount > 0;
+
+                                <a asp-controller="Message" asp-action="Conversation"
+                                   asp-route-receiverId="@otherUser.Id" asp-route-propertyId="@property.Id"
+                                   class="list-group-item list-group-item-action p-3 inbox-item @(isUnread ? "unread" : "") border-bottom">
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="position-relative">
+                                            @if (!string.IsNullOrEmpty(otherUser.ProfileImageUrl))
+                                            {
+                                                <img src="@otherUser.ProfileImageUrl" class="avatar" alt="" />
+                                            }
+                                            else
+                                            {
+                                                <div class="avatar bg-primary-light text-primary d-flex align-items-center justify-content-center">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            }
+                                            @if (isUnread)
+                                            {
+                                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                                            }
+                                        </div>
+                                        <div class="flex-grow-1 min-width-0">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <h6 class="mb-0 text-dark fw-bold text-truncate">@otherUser.FullName</h6>
+                                                <small class="text-muted smaller">@lastMsg.SentAt.ToString("MMM dd")</small>
+                                            </div>
+                                            <div class="text-primary smaller fw-bold mb-1 text-truncate">
+                                                <i class="fas fa-building me-1"></i> @property.Title
+                                            </div>
+                                            <p class="mb-0 text-muted small text-truncate">
+                                                @(lastMsg.SenderUserId == userId ? "You: " : "")@lastMsg.Content
+                                            </p>
+                                        </div>
+                                        @if (isUnread)
+                                        {
+                                            <span class="badge bg-primary rounded-pill">@conv.UnreadCount</span>
+                                        }
+                                    </div>
+                                </a>
                             }
                         </div>
-                    </div>
+                    }
                 </div>
-            </a>
-        }
-    }
-    else
-    {
-        <div class="text-center py-5">
-            <i class="fas fa-envelope-open" style="font-size:3rem;color:var(--gray-400);margin-bottom:1rem;"></i>
-            <h4 style="color:var(--gray-700);">No messages yet</h4>
-            <p class="text-muted">Messages from buyers will appear here</p>
+            </div>
         </div>
-    }
+    </div>
 </div>

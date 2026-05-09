@@ -1,0 +1,61 @@
+@model List<Dar_Estate.Models.Booking>
+@{
+    ViewData["Title"] = "Booking History";
+}
+
+<div class="container py-4">
+    <h2 class="section-title mb-4">Booking History</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="detail-info-card text-center py-5">
+            <i class="fas fa-history fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No booking history</h5>
+        </div>
+    }
+    else
+    {
+        <div class="table-custom">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Booking Date</th>
+                        <th>Buyer</th>
+                        <th>Seller</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Property" asp-action="Details" asp-route-id="@booking.PropertyId" class="text-decoration-none fw-semibold text-dark">
+                                    @(booking.Property?.Title ?? "N/A")
+                                </a>
+                            </td>
+                            <td>@booking.BookingDate.ToString("MMM dd, yyyy")</td>
+                            <td>@(booking.Buyer?.FullName ?? "N/A")</td>
+                            <td>@(booking.Seller?.FullName ?? "N/A")</td>
+                            <td>
+                                @{
+                                    var badgeClass = booking.Status switch
+                                    {
+                                        Dar_Estate.Models.Enums.BookingStatus.Pending => "status-pending",
+                                        Dar_Estate.Models.Enums.BookingStatus.Confirmed => "status-approved",
+                                        Dar_Estate.Models.Enums.BookingStatus.Rejected => "status-rejected",
+                                        _ => "status-pending"
+                                    };
+                                }
+                                <span class="status-badge @badgeClass">@booking.Status</span>
+                            </td>
+                            <td>@booking.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

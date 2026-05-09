@@ -2,127 +2,194 @@
 @{
     ViewData["Title"] = "Admin Dashboard";
 }
+
 <div class="container py-4">
-    <h2 style="font-weight:800;color:var(--dark);margin-bottom:0.25rem;"><i class="fas fa-tachometer-alt me-2" style="color:var(--primary);"></i>Dashboard</h2>
-    <p class="text-muted mb-4">Platform overview and management</p>
+    <h2 class="section-title mb-4"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h2>
 
     <!-- Stats Grid -->
     <div class="row g-3 mb-4">
         <div class="col-md-3 col-6">
             <div class="stat-card">
-                <div class="stat-icon" style="background:#e8effc;color:var(--primary);"><i class="fas fa-building"></i></div>
-                <div class="stat-value">@Model.TotalProperties</div>
-                <div class="stat-label">Total Properties</div>
-            </div>
-        </div>
-        <div class="col-md-3 col-6">
-            <div class="stat-card">
-                <div class="stat-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-clock"></i></div>
-                <div class="stat-value">@Model.PendingProperties</div>
-                <div class="stat-label">Pending Review</div>
-            </div>
-        </div>
-        <div class="col-md-3 col-6">
-            <div class="stat-card">
-                <div class="stat-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-users"></i></div>
+                <div class="stat-icon" style="background: #dbeafe; color: var(--primary);">
+                    <i class="fas fa-users"></i>
+                </div>
                 <div class="stat-value">@Model.TotalUsers</div>
                 <div class="stat-label">Total Users</div>
             </div>
         </div>
         <div class="col-md-3 col-6">
             <div class="stat-card">
-                <div class="stat-icon" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-envelope"></i></div>
+                <div class="stat-icon" style="background: #d1fae5; color: var(--success);">
+                    <i class="fas fa-user-tag"></i>
+                </div>
+                <div class="stat-value">@Model.TotalBuyers</div>
+                <div class="stat-label">Buyers</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ede9fe; color: #7c3aed;">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="stat-value">@Model.TotalSellers</div>
+                <div class="stat-label">Sellers</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e8effc; color: var(--primary);">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="stat-value">@Model.TotalProperties</div>
+                <div class="stat-label">Total Properties</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-value">@Model.PendingProperties</div>
+                <div class="stat-label">Pending Properties</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fce7f3; color: #db2777;">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-value">@Model.TotalBookings</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fef3c7; color: #92400e;">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="stat-value">@Model.PendingBookings</div>
+                <div class="stat-label">Pending Bookings</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dbeafe; color: var(--info);">
+                    <i class="fas fa-envelope"></i>
+                </div>
                 <div class="stat-value">@Model.TotalMessages</div>
                 <div class="stat-label">Messages</div>
             </div>
         </div>
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="stat-card">
-                <div class="stat-icon" style="background:#e8effc;color:var(--primary);"><i class="fas fa-check-circle"></i></div>
-                <div class="stat-value">@Model.ApprovedProperties</div>
-                <div class="stat-label">Approved Listings</div>
-            </div>
+    <!-- Quick Actions -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-6">
+            <a asp-action="ManageUsers" class="text-decoration-none">
+                <div class="stat-card text-center py-4">
+                    <i class="fas fa-users-cog fa-2x text-primary mb-2"></i>
+                    <h6 class="fw-bold text-dark">Manage Users</h6>
+                </div>
+            </a>
         </div>
-        <div class="col-md-4">
-            <div class="stat-card">
-                <div class="stat-icon" style="background:#fce7f3;color:#db2777;"><i class="fas fa-tag"></i></div>
-                <div class="stat-value">@Model.PropertiesForSale</div>
-                <div class="stat-label">For Sale</div>
-            </div>
+        <div class="col-md-3 col-6">
+            <a asp-action="ManageProperties" class="text-decoration-none">
+                <div class="stat-card text-center py-4">
+                    <i class="fas fa-building fa-2x text-success mb-2"></i>
+                    <h6 class="fw-bold text-dark">Manage Properties</h6>
+                </div>
+            </a>
         </div>
-        <div class="col-md-4">
-            <div class="stat-card">
-                <div class="stat-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-key"></i></div>
-                <div class="stat-value">@Model.PropertiesForRent</div>
-                <div class="stat-label">For Rent</div>
-            </div>
+        <div class="col-md-3 col-6">
+            <a asp-action="ManageBookings" class="text-decoration-none">
+                <div class="stat-card text-center py-4">
+                    <i class="fas fa-calendar-check fa-2x text-warning mb-2"></i>
+                    <h6 class="fw-bold text-dark">Manage Bookings</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a asp-action="ManageMessages" class="text-decoration-none">
+                <div class="stat-card text-center py-4">
+                    <i class="fas fa-envelope-open fa-2x text-info mb-2"></i>
+                    <h6 class="fw-bold text-dark">View Messages</h6>
+                </div>
+            </a>
         </div>
     </div>
 
-    <!-- Quick Actions -->
+    <!-- Pending Properties -->
     <div class="row g-4">
-        <div class="col-md-6">
+        <div class="col-lg-7">
             <div class="detail-info-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 style="font-weight:700;margin:0;"><i class="fas fa-clock me-2" style="color:#d97706;"></i>Pending Properties</h5>
+                    <h5 class="fw-bold mb-0">Pending Properties</h5>
                     <a asp-action="PendingProperties" class="btn btn-sm btn-outline-custom">View All</a>
                 </div>
-                @if (Model.RecentPendingProperties.Any())
+                @if (!Model.RecentPendingProperties.Any())
+                {
+                    <p class="text-muted">No pending properties.</p>
+                }
+                else
                 {
                     @foreach (var prop in Model.RecentPendingProperties)
                     {
-                        <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom:1px solid var(--gray-200);">
-                            <div>
-                                <p style="font-weight:600;margin-bottom:0;font-size:0.9rem;">@prop.Title</p>
-                                <small class="text-muted">by @prop.Agent?.FullName · @prop.CreatedAt.ToString("MMM dd")</small>
+                        <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded" style="background: var(--gray-100);">
+                            @if (prop.Images.Any())
+                            {
+                                <img src="@prop.Images.First().ImageUrl" alt="" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div style="width: 50px; height: 50px; border-radius: 8px; background: var(--gray-300); display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-image text-muted"></i>
+                                </div>
+                            }
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0 fw-semibold">@prop.Title</h6>
+                                <small class="text-muted">by @(prop.Agent?.FullName ?? "Unknown") · @prop.Price.ToString("N0") EGP</small>
                             </div>
                             <div class="d-flex gap-1">
-                                <form asp-action="ApproveProperty" asp-route-id="@prop.Id" method="post" class="d-inline">
+                                <form asp-action="ApproveProperty" method="post" class="d-inline">
                                     @Html.AntiForgeryToken()
-                                    <button class="btn btn-sm btn-success-custom"><i class="fas fa-check"></i></button>
+                                    <input type="hidden" name="id" value="@prop.Id" />
+                                    <button type="submit" class="btn btn-sm btn-success-custom"><i class="fas fa-check"></i></button>
                                 </form>
-                                <form asp-action="RejectProperty" asp-route-id="@prop.Id" method="post" class="d-inline">
+                                <form asp-action="RejectProperty" method="post" class="d-inline">
                                     @Html.AntiForgeryToken()
-                                    <button class="btn btn-sm btn-danger-custom"><i class="fas fa-times"></i></button>
+                                    <input type="hidden" name="id" value="@prop.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger-custom"><i class="fas fa-times"></i></button>
                                 </form>
                             </div>
                         </div>
                     }
-                }
-                else
-                {
-                    <p class="text-muted text-center py-3 mb-0">No pending properties</p>
                 }
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-lg-5">
             <div class="detail-info-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 style="font-weight:700;margin:0;"><i class="fas fa-users me-2" style="color:var(--primary);"></i>Recent Users</h5>
-                    <a asp-action="ManageUsers" class="btn btn-sm btn-outline-custom">Manage</a>
+                    <h5 class="fw-bold mb-0">Recent Users</h5>
+                    <a asp-action="ManageUsers" class="btn btn-sm btn-outline-custom">View All</a>
                 </div>
-                @if (Model.RecentUsers.Any())
+                @foreach (var user in Model.RecentUsers)
                 {
-                    @foreach (var user in Model.RecentUsers)
-                    {
-                        <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom:1px solid var(--gray-200);">
-                            <div>
-                                <p style="font-weight:600;margin-bottom:0;font-size:0.9rem;">@user.FullName</p>
-                                <small class="text-muted">@user.Email · @user.CreatedAt.ToString("MMM dd")</small>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        @if (!string.IsNullOrEmpty(user.ProfileImageUrl))
+                        {
+                            <img src="@user.ProfileImageUrl" alt="" class="rounded-circle" style="width: 36px; height: 36px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: var(--primary-light); color: var(--primary); font-size: 0.8rem;">
+                                <i class="fas fa-user"></i>
                             </div>
-                            @if (user.IsBanned)
-                            {
-                                <span class="status-badge status-rejected">Banned</span>
-                            }
+                        }
+                        <div>
+                            <h6 class="mb-0 fw-semibold" style="font-size: 0.9rem;">@user.FullName</h6>
+                            <small class="text-muted">@user.Email</small>
                         </div>
-                    }
-                }
-                else
-                {
-                    <p class="text-muted text-center py-3 mb-0">No users yet</p>
+                    </div>
                 }
             </div>
         </div>

@@ -1,0 +1,75 @@
+@model List<Dar_Estate.Models.Favorite>
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-3">
+            @await Html.PartialAsync("_ProfileSidebar")
+        </div>
+        <div class="col-lg-9">
+            <h2 class="section-title mb-4">My Favorites</h2>
+
+            @if (!Model.Any())
+            {
+                <div class="detail-info-card text-center py-5">
+                    <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No favorites yet</h5>
+                    <p class="text-muted">Browse properties and save your favorites.</p>
+                    <a asp-controller="Property" asp-action="Index" class="btn btn-primary-custom">
+                        <i class="fas fa-search me-1"></i> Browse Properties
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var fav in Model)
+                    {
+                        var prop = fav.Property!;
+                        <div class="col-md-6">
+                            <div class="property-card">
+                                <div class="property-card-img">
+                                    @if (prop.Images.Any())
+                                    {
+                                        <img src="@prop.Images.First().ImageUrl" alt="@prop.Title" />
+                                    }
+                                    else
+                                    {
+                                        <div class="no-image-placeholder"><i class="fas fa-image"></i></div>
+                                    }
+                                    <span class="property-badge @(prop.ListingType == Dar_Estate.Models.Enums.ListingType.Sale ? "badge-sale" : "badge-rent")">
+                                        @(prop.ListingType == Dar_Estate.Models.Enums.ListingType.Sale ? "For Sale" : "For Rent")
+                                    </span>
+                                    <form asp-controller="Favorite" asp-action="Toggle" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="propertyId" value="@prop.Id" />
+                                        <button type="submit" class="property-favorite-btn active" title="Remove from favorites">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                <div class="property-card-body">
+                                    <div class="property-price">@prop.Price.ToString("N0") EGP @if (prop.ListingType == Dar_Estate.Models.Enums.ListingType.Rent) { <span>/mo</span> }</div>
+                                    <h3 class="property-title">@prop.Title</h3>
+                                    <p class="property-location"><i class="fas fa-map-marker-alt"></i> @prop.Location</p>
+                                    <div class="property-features">
+                                        <span class="property-feature"><i class="fas fa-bed"></i> @prop.Rooms Beds</span>
+                                        <span class="property-feature"><i class="fas fa-bath"></i> @prop.Bathrooms Baths</span>
+                                        <span class="property-feature"><i class="fas fa-ruler-combined"></i> @prop.Area sqm</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a asp-controller="Property" asp-action="Details" asp-route-id="@prop.Id" class="btn btn-sm btn-outline-custom w-100">
+                                            <i class="fas fa-eye me-1"></i>View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

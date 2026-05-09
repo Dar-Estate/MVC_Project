@@ -1,7 +1,13 @@
 @model Dar_Estate.Models.Property
+@using Microsoft.AspNetCore.Identity
+@using Dar_Estate.Models
+@inject UserManager<ApplicationUser> UserManager
 @{
     ViewData["Title"] = Model.Title;
     bool isFav = ViewBag.IsFavorited ?? false;
+    bool hasPendingBooking = ViewBag.HasPendingBooking ?? false;
+    var currentUserId = UserManager.GetUserId(User);
+    var isOwner = currentUserId == Model.AgentId;
 }
 <div class="container py-4">
     <div class="row g-4">
@@ -57,7 +63,7 @@
             </div>
         </div>
 
-        <!-- Sidebar: Price, Actions, Contact -->
+        <!-- Sidebar: Price, Actions, Contact, Booking -->
         <div class="col-lg-4">
             <div class="detail-info-card mb-3">
                 <div class="detail-price mb-1">@Model.Price.ToString("N0") EGP</div>
@@ -78,26 +84,69 @@
                 }
             </div>
 
+            <!-- Booking Section -->
+            @if (User.Identity?.IsAuthenticated == true && !isOwner && Model.Status == Dar_Estate.Models.Enums.PropertyStatus.Approved)
+            {
+                <div class="detail-info-card mb-3">
+                    <h6 style="font-weight:700;margin-bottom:1rem;"><i class="fas fa-calendar-check me-2" style="color:var(--success);"></i>Request Booking</h6>
+                    @if (hasPendingBooking)
+                    {
+                        <div class="alert alert-custom alert-success-custom">
+                            <i class="fas fa-clock me-1"></i> You have a pending booking for this property.
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-controller="Booking" asp-action="Create" method="post" class="form-custom">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="PropertyId" value="@Model.Id" />
+                            <div class="mb-3">
+                                <label class="form-label">Preferred Date</label>
+                                <input type="date" name="BookingDate" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                            </div>
+                            <button type="submit" class="btn btn-success-custom w-100">
+                                <i class="fas fa-calendar-plus me-2"></i>Request Booking
+                            </button>
+                        </form>
+                    }
+                </div>
+            }
+
             <!-- Agent Info -->
             @if (Model.Agent != null)
             {
                 <div class="detail-info-card mb-3">
-                    <h6 style="font-weight:700;margin-bottom:1rem;"><i class="fas fa-user-tie me-2" style="color:var(--primary);"></i>Agent</h6>
-                    <p style="font-weight:600;margin-bottom:0.25rem;">@Model.Agent.FullName</p>
-                    <p style="font-size:0.85rem;color:var(--gray-500);">@Model.Agent.Email</p>
+                    <h6 style="font-weight:700;margin-bottom:1rem;"><i class="fas fa-user-tie me-2" style="color:var(--primary);"></i>Property Owner</h6>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        @if (!string.IsNullOrEmpty(Model.Agent.ProfileImageUrl))
+                        {
+                            <img src="@Model.Agent.ProfileImageUrl" alt="" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: var(--primary-light); color: var(--primary);">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        }
+                        <div>
+                            <p style="font-weight:600;margin-bottom:0;">@Model.Agent.FullName</p>
+                            <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:0;">@Model.Agent.Email</p>
+                        </div>
+                    </div>
                 </div>
             }
 
             <!-- Contact Form -->
-            @if (User.Identity?.IsAuthenticated == true && Model.Agent != null)
+            @if (User.Identity?.IsAuthenticated == true && Model.Agent != null && !isOwner)
             {
                 <div class="detail-info-card">
-                    <h6 style="font-weight:700;margin-bottom:1rem;"><i class="fas fa-envelope me-2" style="color:var(--primary);"></i>Contact Agent</h6>
-                    <form asp-controller="Message" asp-action="Send" method="post" class="form-custom">
+                    <h6 style="font-weight:700;margin-bottom:1rem;"><i class="fas fa-envelope me-2" style="color:var(--primary);"></i>Contact Owner</h6>
+                    <form asp-controller="Message" asp-action="SendFromDetails" method="post" class="form-custom">
                         @Html.AntiForgeryToken()
+                        <input type="hidden" name="receiverId" value="@Model.AgentId" />
                         <input type="hidden" name="propertyId" value="@Model.Id" />
                         <div class="mb-3">
-                            <textarea name="content" class="form-control" rows="4" placeholder="Hi, I'm interested in this property..." required></textarea>
+                            <textarea name="messageText" class="form-control" rows="4" placeholder="Hi, I'm interested in this property..." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary-custom w-100">
                             <i class="fas fa-paper-plane me-2"></i>Send Message
@@ -108,7 +157,7 @@
             else if (User.Identity?.IsAuthenticated != true)
             {
                 <div class="detail-info-card text-center">
-                    <p style="color:var(--gray-600);font-size:0.9rem;">Login to contact the agent or save this property</p>
+                    <p style="color:var(--gray-600);font-size:0.9rem;">Login to contact the owner, book, or save this property</p>
                     <a asp-controller="Account" asp-action="Login" class="btn btn-primary-custom">
                         <i class="fas fa-sign-in-alt me-2"></i>Login
                     </a>

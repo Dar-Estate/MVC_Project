@@ -1,0 +1,105 @@
+@model Dar_Estate.Models.ViewModels.PropertyEditViewModel
+@{
+    ViewData["Title"] = "Edit Property (Admin)";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <a asp-action="ManageProperties" class="btn btn-outline-custom btn-sm">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h2 class="section-title mb-0">Edit Property</h2>
+            </div>
+
+            <div class="detail-info-card">
+                <form asp-action="EditProperty" method="post" enctype="multipart/form-data" class="form-custom">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Price" class="form-label"></label>
+                            <input asp-for="Price" class="form-control" />
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="PropertyType" class="form-label"></label>
+                            <select asp-for="PropertyType" asp-items="Html.GetEnumSelectList<Dar_Estate.Models.Enums.PropertyType>()" class="form-select"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ListingType" class="form-label"></label>
+                            <select asp-for="ListingType" asp-items="Html.GetEnumSelectList<Dar_Estate.Models.Enums.ListingType>()" class="form-select"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Location" class="form-label"></label>
+                            <input asp-for="Location" class="form-control" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Address" class="form-label"></label>
+                            <input asp-for="Address" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Rooms" class="form-label"></label>
+                            <input asp-for="Rooms" class="form-control" type="number" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Bathrooms" class="form-label"></label>
+                            <input asp-for="Bathrooms" class="form-control" type="number" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Area" class="form-label"></label>
+                            <input asp-for="Area" class="form-control" />
+                        </div>
+
+                        @if (Model.ExistingImages.Any())
+                        {
+                            <div class="col-12">
+                                <label class="form-label">Current Images</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var img in Model.ExistingImages)
+                                    {
+                                        <div class="position-relative">
+                                            <img src="@img.ImageUrl" alt="" style="width: 80px; height: 60px; object-fit: cover; border-radius: 6px;" />
+                                            <div class="form-check mt-1">
+                                                <input type="checkbox" name="RemoveImageIds" value="@img.Id" class="form-check-input" id="rmimg_@img.Id" />
+                                                <label class="form-check-label small" for="rmimg_@img.Id">Remove</label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        <div class="col-12">
+                            <label asp-for="NewImages" class="form-label"></label>
+                            <input asp-for="NewImages" class="form-control" type="file" multiple accept="image/*" />
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary-custom">
+                            <i class="fas fa-save me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

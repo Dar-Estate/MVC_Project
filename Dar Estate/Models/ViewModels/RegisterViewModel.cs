@@ -28,6 +28,6 @@ namespace Dar_Estate.Models.ViewModels
 
         [Required(ErrorMessage = "Please select a role")]
         [Display(Name = "Register as")]
-        public string Role { get; set; } = "User";
+        public string Role { get; set; } = "Buyer";
     }
 }

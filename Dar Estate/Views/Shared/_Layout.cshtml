@@ -32,14 +32,14 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Property" asp-action="Index">Properties</a>
                         </li>
-                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Agent"))
+                        @if (SignInManager.IsSignedIn(User) && (User.IsInRole("Seller") || User.IsInRole("Agent")))
                         {
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Property" asp-action="MyProperties">My Listings</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Message" asp-action="Inbox">
-                                    <i class="fas fa-envelope me-1"></i>Inbox
+                                <a class="nav-link" asp-controller="Booking" asp-action="Requests">
+                                    <i class="fas fa-calendar-alt me-1"></i>Requests
                                 </a>
                             </li>
                         }
@@ -55,9 +55,15 @@
                     <ul class="navbar-nav">
                         @if (SignInManager.IsSignedIn(User))
                         {
+                            @await Component.InvokeAsync("NotificationDropdown")
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Favorite" asp-action="MyFavorites">
                                     <i class="fas fa-heart me-1"></i>Favorites
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Message" asp-action="Inbox">
+                                    <i class="fas fa-envelope me-1"></i>Inbox
                                 </a>
                             </li>
                             <li class="nav-item dropdown">
@@ -65,6 +71,22 @@
                                     <i class="fas fa-user-circle me-1"></i>@UserManager.GetUserAsync(User).Result?.FullName
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Profile" asp-action="Index">
+                                            <i class="fas fa-user me-2"></i>My Profile
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Profile" asp-action="Bookings">
+                                            <i class="fas fa-calendar-check me-2"></i>My Bookings
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Profile" asp-action="Edit">
+                                            <i class="fas fa-cog me-2"></i>Settings
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
                                     <li>
                                         <form asp-controller="Account" asp-action="Logout" method="post">
                                             @Html.AntiForgeryToken()
@@ -127,9 +149,9 @@
                     </ul>
                 </div>
                 <div class="col-md-3 mb-3">
-                    <h5>For Agents</h5>
+                    <h5>For Sellers</h5>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a asp-controller="Account" asp-action="Register">Register as Agent</a></li>
+                        <li class="mb-2"><a asp-controller="Account" asp-action="Register">Register as Seller</a></li>
                         <li class="mb-2"><a asp-controller="Property" asp-action="Create">List Property</a></li>
                     </ul>
                 </div>
@@ -150,6 +172,24 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function () {
+            $('.notification-item').on('click', function (e) {
+                const id = $(this).data('id');
+                $.post('/Profile/MarkNotificationAsRead', { id: id });
+            });
+
+            $('#markAllRead').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $.post('/Profile/MarkAllNotificationsAsRead', function () {
+                    $('#notificationCount').remove();
+                    $('.notification-list').html('<div class="p-4 text-center text-muted"><i class="fas fa-bell-slash mb-2 fa-2x"></i><p class="small mb-0">No new notifications</p></div>');
+                    $('#markAllRead').remove();
+                });
+            });
+        });
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

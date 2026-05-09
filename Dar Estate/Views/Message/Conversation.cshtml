@@ -1,55 +1,111 @@
-@model List<Dar_Estate.Models.Message>
+@model Dar_Estate.Models.ViewModels.ConversationViewModel
+@using Microsoft.AspNetCore.Identity
+@using Dar_Estate.Models
+@inject UserManager<ApplicationUser> UserManager
 @{
-    ViewData["Title"] = "Conversation";
-    var otherUser = ViewBag.OtherUser as Dar_Estate.Models.ApplicationUser;
-    var property = ViewBag.Property as Dar_Estate.Models.Property;
-    var currentUserId = ViewBag.CurrentUserId as string;
+    ViewData["Title"] = "Conversation with " + Model.OtherUserName;
+    var userId = UserManager.GetUserId(User);
 }
-<div class="container py-4" style="max-width:700px;">
-    <a asp-action="Inbox" class="text-decoration-none d-inline-block mb-3" style="color:var(--primary);font-weight:600;">
-        <i class="fas fa-arrow-left me-1"></i>Back to Inbox
-    </a>
 
-    <div class="detail-info-card mb-3">
-        <div class="d-flex justify-content-between align-items-center">
-            <div>
-                <h5 style="font-weight:700;margin-bottom:0.25rem;">@otherUser?.FullName</h5>
-                <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:0;">
-                    Re: @property?.Title
-                </p>
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4 col-lg-3">
+            @await Html.PartialAsync("_ProfileSidebar")
+        </div>
+        <div class="col-md-8 col-lg-9">
+            <div class="inbox-container flex-column" style="height: 700px;">
+                <!-- Chat Header -->
+                <div class="p-3 border-bottom bg-white d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <a asp-action="Inbox" class="btn btn-light rounded-circle btn-sm">
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <div class="position-relative">
+                            @if (!string.IsNullOrEmpty(Model.OtherUserImage))
+                            {
+                                <img src="@Model.OtherUserImage" alt="" class="avatar" style="width: 40px; height: 40px;" />
+                            }
+                            else
+                            {
+                                <div class="avatar bg-primary-light text-primary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            }
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">@Model.OtherUserName</h6>
+                            <a asp-controller="Property" asp-action="Details" asp-route-id="@Model.PropertyId" class="text-primary text-decoration-none smaller fw-bold">
+                                <i class="fas fa-building me-1"></i> @Model.PropertyTitle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="inbox-content p-4 flex-grow-1 overflow-auto" id="chatBox">
+                    @if (!Model.Messages.Any())
+                    {
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                                <i class="fas fa-comments fa-2x text-muted"></i>
+                            </div>
+                            <h6 class="text-muted">Start the conversation</h6>
+                            <p class="text-muted small">Send a message to inquire about this property.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var msg in Model.Messages)
+                        {
+                            bool isSent = msg.SenderUserId == userId;
+                            <div class="d-flex mb-4 @(isSent ? "justify-content-end" : "justify-content-start")">
+                                <div style="max-width: 70%;">
+                                    <div class="message-bubble @(isSent ? "sent" : "received") mb-1 shadow-sm">
+                                        @msg.Content
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 @(isSent ? "justify-content-end" : "")">
+                                        <span class="text-muted smaller">@msg.SentAt.ToString("MMM dd, HH:mm")</span>
+                                        @if (isSent)
+                                        {
+                                            <i class="fas fa-check-double @(msg.IsRead ? "text-primary" : "text-muted") smaller"></i>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <!-- Chat Footer -->
+                <div class="p-3 border-top bg-white">
+                    <form asp-action="Send" method="post" id="chatForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="receiverId" value="@Model.OtherUserId" />
+                        <input type="hidden" name="propertyId" value="@Model.PropertyId" />
+                        <div class="input-group">
+                            <input type="text" name="messageText" class="form-control border-end-0 py-3 bg-light border-0" placeholder="Write your message..." required autocomplete="off" />
+                            <button type="submit" class="btn btn-primary px-4 border-0">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            @if (property != null)
-            {
-                <a asp-controller="Property" asp-action="Details" asp-route-id="@property.Id" class="btn btn-sm btn-outline-custom">View Property</a>
-            }
         </div>
     </div>
-
-    <!-- Messages -->
-    <div style="min-height:300px;margin-bottom:1rem;">
-        @foreach (var msg in Model)
-        {
-            <div class="d-flex flex-column @(msg.SenderUserId == currentUserId ? "align-items-end" : "align-items-start")">
-                <div class="message-bubble @(msg.SenderUserId == currentUserId ? "sent" : "received")">
-                    @msg.Content
-                </div>
-                <span class="message-time mb-2">@msg.SentAt.ToString("MMM dd, HH:mm")</span>
-            </div>
-        }
-    </div>
-
-    <!-- Reply Form -->
-    <div class="detail-info-card">
-        <form asp-action="Reply" method="post" class="form-custom">
-            @Html.AntiForgeryToken()
-            <input type="hidden" name="receiverUserId" value="@otherUser?.Id" />
-            <input type="hidden" name="propertyId" value="@property?.Id" />
-            <div class="d-flex gap-2">
-                <textarea name="content" class="form-control" rows="2" placeholder="Type your reply..." required></textarea>
-                <button type="submit" class="btn btn-primary-custom" style="white-space:nowrap;">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-            </div>
-        </form>
-    </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var chatBox = document.getElementById('chatBox');
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Optional: Mark as read when entering the conversation
+            $.post('/Message/MarkAsRead', { 
+                otherUserId: '@Model.OtherUserId', 
+                propertyId: @Model.PropertyId 
+            });
+        });
+    </script>
+}

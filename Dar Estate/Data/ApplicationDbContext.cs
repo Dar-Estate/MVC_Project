@@ -15,6 +15,8 @@ namespace Dar_Estate.Data
         public DbSet<PropertyImage> PropertyImages { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
         public DbSet<Message> Messages { get; set; }
+        public DbSet<Booking> Bookings { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -76,6 +78,39 @@ namespace Dar_Estate.Data
                       .WithMany()
                       .HasForeignKey(m => m.PropertyId)
                       .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // Booking configuration
+            builder.Entity<Booking>(entity =>
+            {
+                entity.HasOne(b => b.Buyer)
+                      .WithMany(u => u.BookingsAsBuyer)
+                      .HasForeignKey(b => b.BuyerId)
+                      .OnDelete(DeleteBehavior.NoAction);
+
+                entity.HasOne(b => b.Seller)
+                      .WithMany(u => u.BookingsAsSeller)
+                      .HasForeignKey(b => b.SellerId)
+                      .OnDelete(DeleteBehavior.NoAction);
+
+                entity.HasOne(b => b.Property)
+                      .WithMany()
+                      .HasForeignKey(b => b.PropertyId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(b => b.Status);
+            });
+
+            // Notification configuration
+            builder.Entity<Notification>(entity =>
+            {
+                entity.HasOne(n => n.User)
+                      .WithMany(u => u.Notifications)
+                      .HasForeignKey(n => n.UserId)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(n => n.Status);
+                entity.HasIndex(n => n.CreatedAt);
             });
         }
     }

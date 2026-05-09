@@ -1,5 +1,6 @@
 using Dar_Estate.Models;
 using Dar_Estate.Models.ViewModels;
+using Dar_Estate.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,15 +10,18 @@ namespace Dar_Estate.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IEmailSenderService _emailSender;
         private readonly ILogger<AccountController> _logger;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
+            IEmailSenderService emailSender,
             ILogger<AccountController> logger)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _emailSender = emailSender;
             _logger = logger;
         }
 
@@ -40,8 +44,7 @@ namespace Dar_Estate.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Only allow User and Agent roles for registration
-            if (model.Role != "User" && model.Role != "Agent")
+            if (model.Role != "Buyer" && model.Role != "Seller")
             {
                 ModelState.AddModelError("", "Invalid role selection.");
                 return View(model);
@@ -59,9 +62,14 @@ namespace Dar_Estate.Controllers
             if (result.Succeeded)
             {
                 await _userManager.AddToRoleAsync(user, model.Role);
-                await _signInManager.SignInAsync(user, isPersistent: false);
-                _logger.LogInformation("User {Email} registered as {Role}.", model.Email, model.Role);
-                return RedirectToAction("Index", "Home");
+                _logger.LogInformation("User {Email} created.", model.Email);
+
+                var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Scheme);
+                await _emailSender.SendEmailConfirmationAsync(model.Email, callbackUrl!);
+
+                ViewBag.Message = "Registration successful! Please check your email to confirm your account.";
+                return View("DisplayMessage");
             }
 
             foreach (var error in result.Errors)
@@ -70,6 +78,26 @@ namespace Dar_Estate.Controllers
             }
 
             return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ConfirmEmail(string userId, string code)
+        {
+            if (userId == null || code == null)
+                return RedirectToAction("Index", "Home");
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+                return NotFound();
+
+            var result = await _userManager.ConfirmEmailAsync(user, code);
+            if (result.Succeeded)
+            {
+                ViewBag.Message = "Thank you for confirming your email. You can now login.";
+                return View("DisplayMessage");
+            }
+
+            return View("Error");
         }
 
         [HttpGet]
@@ -95,14 +123,22 @@ namespace Dar_Estate.Controllers
                 return View(model);
 
             var user = await _userManager.FindByEmailAsync(model.Email);
-            if (user != null && user.IsBanned)
+            if (user != null)
             {
-                ModelState.AddModelError("", "Your account has been suspended. Please contact support.");
-                return View(model);
+                if (user.IsBanned)
+                {
+                    ModelState.AddModelError("", "Your account has been suspended.");
+                    return View(model);
+                }
+                if (!await _userManager.IsEmailConfirmedAsync(user))
+                {
+                    ModelState.AddModelError("", "You must confirm your email before logging in.");
+                    return View(model);
+                }
             }
 
             var result = await _signInManager.PasswordSignInAsync(
-                model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+                model.Email, model.Password, model.RememberMe, lockoutOnFailure: true);
 
             if (result.Succeeded)
             {
@@ -112,10 +148,79 @@ namespace Dar_Estate.Controllers
 
                 return RedirectToAction("Index", "Home");
             }
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError("", "Account locked out. Please try again later.");
+                return View(model);
+            }
 
             ModelState.AddModelError("", "Invalid email or password.");
             return View(model);
         }
+
+        [HttpGet]
+        public IActionResult ForgotPassword() => View();
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var user = await _userManager.FindByEmailAsync(model.Email);
+                if (user == null || !(await _userManager.IsEmailConfirmedAsync(user)))
+                {
+                    // Don't reveal that the user does not exist or is not confirmed
+                    return View("ForgotPasswordConfirmation");
+                }
+
+                var code = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var callbackUrl = Url.Action("ResetPassword", "Account", new { code = code }, protocol: Request.Scheme);
+                await _emailSender.SendPasswordResetEmailAsync(model.Email, callbackUrl!);
+                return View("ForgotPasswordConfirmation");
+            }
+
+            return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult ForgotPasswordConfirmation() => View();
+
+        [HttpGet]
+        public IActionResult ResetPassword(string? code = null)
+        {
+            return code == null ? View("Error") : View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user == null)
+            {
+                // Don't reveal that the user does not exist
+                return RedirectToAction("ResetPasswordConfirmation", "Account");
+            }
+
+            var result = await _userManager.ResetPasswordAsync(user, model.Code, model.Password);
+            if (result.Succeeded)
+            {
+                return RedirectToAction("ResetPasswordConfirmation", "Account");
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult ResetPasswordConfirmation() => View();
 
         [HttpPost]
         [ValidateAntiForgeryToken]

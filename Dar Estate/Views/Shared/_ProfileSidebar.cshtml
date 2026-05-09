@@ -1,0 +1,59 @@
+@using Microsoft.AspNetCore.Identity
+@using Dar_Estate.Models
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var roles = user != null ? await UserManager.GetRolesAsync(user) : new List<string>();
+    var role = roles.FirstOrDefault() ?? "Buyer";
+    var isSeller = role == "Seller" || role == "Agent";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<div class="profile-sidebar">
+    <div class="sidebar-user-card text-center mb-4">
+        @if (!string.IsNullOrEmpty(user?.ProfileImageUrl))
+        {
+            <img src="@user.ProfileImageUrl" alt="@user?.FullName" class="sidebar-avatar" />
+        }
+        else
+        {
+            <div class="sidebar-avatar-placeholder">
+                <i class="fas fa-user"></i>
+            </div>
+        }
+        <h6 class="mt-2 mb-0 fw-bold">@user?.FullName</h6>
+        <small class="text-muted">@role</small>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="@Url.Action("Index", "Profile")"
+           class="sidebar-link @(currentController == "Profile" && currentAction == "Index" ? "active" : "")">
+            <i class="fas fa-user-circle"></i> Account Info
+        </a>
+        <a href="@Url.Action("Favorites", "Profile")"
+           class="sidebar-link @(currentController == "Profile" && currentAction == "Favorites" ? "active" : "")">
+            <i class="fas fa-heart"></i> Favorites
+        </a>
+        @if (isSeller)
+        {
+            <a href="@Url.Action("MyProperties", "Profile")"
+               class="sidebar-link @(currentController == "Profile" && currentAction == "MyProperties" ? "active" : "")">
+                <i class="fas fa-building"></i> My Properties
+            </a>
+        }
+        <a href="@Url.Action("Inbox", "Message")"
+           class="sidebar-link @(currentController == "Message" ? "active" : "")">
+            <i class="fas fa-envelope"></i> Messages
+        </a>
+        <a href="@Url.Action("Bookings", "Profile")"
+           class="sidebar-link @(currentController == "Profile" && currentAction == "Bookings" ? "active" : "")">
+            <i class="fas fa-calendar-check"></i> Booking History
+        </a>
+        <a href="@Url.Action("Edit", "Profile")"
+           class="sidebar-link @(currentController == "Profile" && currentAction == "Edit" ? "active" : "")">
+            <i class="fas fa-cog"></i> Settings
+        </a>
+    </nav>
+</div>
