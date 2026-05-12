@@ -149,3 +149,4 @@ D:\source\repos\Dar Estate\Dar Estate\obj\Debug\net8.0\Dar Estate.pdb
 D:\source\repos\Dar Estate\Dar Estate\obj\Debug\net8.0\Dar Estate.genruntimeconfig.cache
 D:\source\repos\Dar Estate\Dar Estate\obj\Debug\net8.0\ref\Dar Estate.dll
 D:\source\repos\Dar Estate\Dar Estate\obj\Debug\net8.0\Dar Estate.sourcelink.json
+D:\source\repos\Dar Estate\Dar Estate\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

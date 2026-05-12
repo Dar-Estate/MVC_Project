@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\source\\repos\\Dar Estate\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\models\\viewmodels\\propertycreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\models\\viewmodels\\propertycreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -35,6 +39,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\appsettings.json",
+              "RelativeDocumentMoniker": "Dar Estate\\appsettings.json",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\appsettings.json",
+              "RelativeToolTip": "Dar Estate\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-09T16:07:39.381Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "PropertyCreateViewModel.cs",
               "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
               "RelativeDocumentMoniker": "Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
@@ -42,12 +59,11 @@
               "RelativeToolTip": "Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T19:24:01.602Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-07T19:24:01.602Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "Dar Estate\\Models\\ViewModels\\LoginViewModel.cs",
@@ -59,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Favorite.cs",
               "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\Favorite.cs",
               "RelativeDocumentMoniker": "Dar Estate\\Models\\Favorite.cs",
@@ -71,7 +87,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "ApplicationDbContext.cs",
               "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Data\\ApplicationDbContext.cs",
               "RelativeDocumentMoniker": "Dar Estate\\Data\\ApplicationDbContext.cs",
@@ -83,7 +99,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "DbSeeder.cs",
               "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Data\\DbSeeder.cs",
               "RelativeDocumentMoniker": "Dar Estate\\Data\\DbSeeder.cs",
