@@ -3,28 +3,36 @@
   "WorkspaceRootPath": "D:\\source\\repos\\Dar Estate\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\controllers\\propertycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\controllers\\propertycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\models\\viewmodels\\propertycreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\models\\viewmodels\\propertycreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\models\\favorite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\models\\favorite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\services\\emailsenderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\services\\emailsenderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\data\\dbseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\services\\viewcomponents\\notificationdropdownviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\services\\viewcomponents\\notificationdropdownviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|d:\\source\\repos\\dar estate\\dar estate\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3FDCD3A8-E98E-43E5-BE72-ECEDD9F59BC5}|Dar Estate\\Dar Estate.csproj|solutionrelative:dar estate\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -39,75 +47,99 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\appsettings.json",
-              "RelativeDocumentMoniker": "Dar Estate\\appsettings.json",
-              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\appsettings.json",
-              "RelativeToolTip": "Dar Estate\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-09T16:07:39.381Z",
+              "Title": "PropertyController.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\PropertyController.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Controllers\\PropertyController.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\PropertyController.cs",
+              "RelativeToolTip": "Dar Estate\\Controllers\\PropertyController.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T10:00:46.305Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "PropertyCreateViewModel.cs",
-              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
-              "RelativeDocumentMoniker": "Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
-              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
-              "RelativeToolTip": "Dar Estate\\Models\\ViewModels\\PropertyCreateViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Controllers\\BookingController.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "Dar Estate\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T19:24:01.602Z"
+              "WhenOpened": "2026-05-13T09:58:07.752Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "LoginViewModel.cs",
-              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\ViewModels\\LoginViewModel.cs",
-              "RelativeDocumentMoniker": "Dar Estate\\Models\\ViewModels\\LoginViewModel.cs",
-              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\ViewModels\\LoginViewModel.cs",
-              "RelativeToolTip": "Dar Estate\\Models\\ViewModels\\LoginViewModel.cs",
+              "Title": "Booking.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\Booking.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Models\\Booking.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\Booking.cs",
+              "RelativeToolTip": "Dar Estate\\Models\\Booking.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T19:23:59.032Z"
+              "WhenOpened": "2026-05-13T09:57:58.924Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Favorite.cs",
-              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\Favorite.cs",
-              "RelativeDocumentMoniker": "Dar Estate\\Models\\Favorite.cs",
-              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Models\\Favorite.cs",
-              "RelativeToolTip": "Dar Estate\\Models\\Favorite.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "EmailSenderService.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Services\\EmailSenderService.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Services\\EmailSenderService.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Services\\EmailSenderService.cs",
+              "RelativeToolTip": "Dar Estate\\Services\\EmailSenderService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHcAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T19:23:31.433Z"
+              "WhenOpened": "2026-05-13T09:56:32.841Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "Dar Estate\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "Dar Estate\\Data\\ApplicationDbContext.cs",
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Services\\NotificationService.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Services\\NotificationService.cs",
+              "RelativeToolTip": "Dar Estate\\Services\\NotificationService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T19:23:21.868Z"
+              "WhenOpened": "2026-05-13T09:55:27.864Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "DbSeeder.cs",
-              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Data\\DbSeeder.cs",
-              "RelativeDocumentMoniker": "Dar Estate\\Data\\DbSeeder.cs",
-              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Data\\DbSeeder.cs",
-              "RelativeToolTip": "Dar Estate\\Data\\DbSeeder.cs",
+              "Title": "NotificationDropdownViewComponent.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Services\\ViewComponents\\NotificationDropdownViewComponent.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Services\\ViewComponents\\NotificationDropdownViewComponent.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Services\\ViewComponents\\NotificationDropdownViewComponent.cs",
+              "RelativeToolTip": "Dar Estate\\Services\\ViewComponents\\NotificationDropdownViewComponent.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T19:23:15.661Z"
+              "WhenOpened": "2026-05-13T09:54:49.429Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Dar Estate\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T09:54:27.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Dar Estate\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\source\\repos\\Dar Estate\\Dar Estate\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Dar Estate\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAAD8AAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T18:54:51.051Z"
             }
           ]
         }

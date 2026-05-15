@@ -157,10 +157,6 @@ namespace Dar_Estate.Controllers
             if (string.IsNullOrEmpty(userId)) return RedirectToAction("Login", "Account");
 
             var favorites = await _favoriteService.GetUserFavoritesAsync(userId);
-            // The view expects a list of Favorite objects, but our service returns List<Property>.
-            // I should update the view to expect List<Property> or wrap them.
-            // For now, let's keep the view as is and fetch using context or update the service.
-            // Actually, I'll update the Favorites view later to handle List<Property>.
             return View(favorites);
         }
 

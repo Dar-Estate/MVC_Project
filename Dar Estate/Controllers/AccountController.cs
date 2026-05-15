@@ -158,7 +158,7 @@ namespace Dar_Estate.Controllers
             return View(model);
         }
 
-        // ==================== FORGOT PASSWORD ====================
+
 
         [HttpGet]
         public IActionResult ForgotPassword()
@@ -178,25 +178,20 @@ namespace Dar_Estate.Controllers
 
             var user = await _userManager.FindByEmailAsync(model.Email);
 
-            // SECURITY: Do NOT reveal whether email exists or is confirmed.
-            // Always redirect to confirmation page regardless.
             if (user == null || !(await _userManager.IsEmailConfirmedAsync(user)))
             {
                 _logger.LogWarning("Password reset requested for non-existent or unconfirmed email: {Email}", model.Email);
                 return RedirectToAction("ForgotPasswordConfirmation");
             }
 
-            // Generate secure reset token
             var token = await _userManager.GeneratePasswordResetTokenAsync(user);
 
-            // Build HTTPS reset URL with token and email
             var callbackUrl = Url.Action(
                 "ResetPassword",
                 "Account",
                 new { token = token, email = user.Email },
                 protocol: Request.Scheme);
 
-            // Send professional reset email
             await _emailSender.SendPasswordResetEmailAsync(user.Email!, callbackUrl!);
 
             _logger.LogInformation("Password reset email sent to {Email}.", user.Email);
@@ -210,7 +205,6 @@ namespace Dar_Estate.Controllers
             return View();
         }
 
-        // ==================== RESET PASSWORD ====================
 
         [HttpGet]
         public IActionResult ResetPassword(string? token = null, string? email = null)
@@ -238,10 +232,8 @@ namespace Dar_Estate.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Use the hidden email field to prevent tampering
             var user = await _userManager.FindByEmailAsync(model.Email_Hidden);
 
-            // SECURITY: Do NOT reveal that the user does not exist
             if (user == null)
             {
                 _logger.LogWarning("Password reset attempted for non-existent email: {Email}", model.Email_Hidden);
@@ -256,7 +248,6 @@ namespace Dar_Estate.Controllers
                 return RedirectToAction("ResetPasswordConfirmation");
             }
 
-            // Handle specific errors
             foreach (var error in result.Errors)
             {
                 if (error.Code == "InvalidToken")
@@ -275,8 +266,6 @@ namespace Dar_Estate.Controllers
         {
             return View();
         }
-
-        // ==================== LOGOUT & ACCESS DENIED ====================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
